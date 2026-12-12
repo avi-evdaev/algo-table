@@ -1,0 +1,93 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; }
+header { display: flex; align-items: baseline; gap: 2rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid #ddd; }
+h1 { font-size: 1.2rem; margin: 0; }
+#tabs { display: flex; gap: 0.5rem; padding: 0.6rem 1.25rem 0; border-bottom: 2px solid #ddd; }
+.tab { font: inherit; font-size: 1.25rem; font-weight: 600; padding: 0.55rem 1.6rem; cursor: pointer;
+       background: #f3f3f3; color: #444; border: 1px solid #ccc; border-bottom: none; border-radius: 8px 8px 0 0;
+       margin-bottom: -2px; }
+.tab:hover { background: #eaf1ff; }
+.tab.active { background: #fff; color: #0b57d0; border-color: #ddd; border-bottom: 2px solid #fff;
+              box-shadow: inset 0 3px 0 #0b57d0; }
+tbody th.clickable { cursor: pointer; color: #0b57d0; text-decoration: underline; font-weight: 600; }
+tbody th.clickable:hover, tbody th.clickable:focus { background: #eef4ff; outline: none; }
+.chip .cx { font-size: 0.9rem; }
+/* Distributed tab: a line between the algorithms that share a cell */
+.view-distributed .chip + .chip { border-top: 1px solid #888; margin-top: 0.45rem; padding-top: 0.45rem; }
+.tag.lb { background: #fde8e8; color: #8a1c1c; }
+main { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; }
+#table-wrap { flex: 1 1 auto; overflow-x: auto; }
+#detail { flex: 0 0 46rem; max-width: 55%; position: sticky; top: 1rem; max-height: calc(100vh - 2rem);
+          overflow-y: auto; border: 1px solid #ddd; border-radius: 6px; padding: 0 1rem 1rem; }
+.hint { color: #666; }
+
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; vertical-align: top; }
+thead th { background: #f3f3f3; }
+th.problem, th.corner { text-align: center; }
+th.problem button { font: inherit; font-weight: 600; background: none; border: none; cursor: pointer;
+                    color: #0b57d0; text-decoration: underline; }
+tbody th { background: #fafafa; text-align: left; white-space: nowrap; font-weight: normal; }
+td.empty { background: #fcfcfc; }
+th.selected { background: #dce8ff !important; }
+
+/* "columns" layout (Classic tab): one independent column per problem */
+#table[hidden], #columns[hidden] { display: none; }
+#columns { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-start; }
+.column { flex: 0 0 12.5rem; }
+.column-head { text-align: center; background: #f3f3f3; border: 1px solid #ccc; border-radius: 4px; padding: 0.45rem 0.4rem; margin-bottom: 0.5rem; }
+.column-head button { font: inherit; font-weight: 600; background: none; border: none; cursor: pointer; color: #0b57d0; text-decoration: underline; }
+.column-head.selected { background: #dce8ff; }
+.column .chip { border: 1px solid #ccc; border-left: 4px solid transparent; margin-bottom: 0.5rem; padding-top: 0.35rem; padding-bottom: 0.35rem; background: #fff; }
+.column .chip.selected { border-color: #0b57d0; background: #dce8ff; }
+.column .chip .cx { font-size: 1.05rem; font-weight: 600; }
+
+/* Course colors: a dot in the corner of each algorithm, and a legend above the table. */
+#legend { display: flex; gap: 1.5rem; align-items: center; padding: 0.6rem 1.25rem 0; font-size: 1rem; }
+#legend[hidden] { display: none; }
+.legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.course-dot { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 50%; flex: none; }
+.chip .course-dot { position: absolute; top: 0.3rem; right: 0.3rem; width: 0.7rem; height: 0.7rem; }
+#detail .where .course-dot { width: 0.65rem; height: 0.65rem; margin-left: 0.4rem; vertical-align: baseline; }
+
+/* One clickable block per algorithm inside a cell. */
+.chip { position: relative; margin-bottom: 0.35rem; padding: 0.2rem 1.3rem 0.2rem 0.35rem; border-left: 4px solid transparent; border-radius: 3px; cursor: pointer; }
+.chip:last-child { margin-bottom: 0; }
+.chip:hover, .chip:focus { background: #eef4ff; outline: none; }
+.chip.selected { background: #dce8ff; border-left-color: #0b57d0; }
+#detail .where { color: #666; font-size: 0.85rem; margin: 0 0 0.3rem; }
+.chip .name { font-weight: 600; }
+.tag { display: inline-block; font-size: 0.72rem; background: #e8eaed; border-radius: 3px;
+       padding: 0 0.35rem; margin: 0 0.2rem 0.1rem 0; }
+
+#detail h2 { font-size: 1.1rem; }
+#detail h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+#detail .algo { border-top: 1px solid #ddd; padding-top: 0.5rem; margin-top: 1rem; }
+.pseudocode { background: #f6f6f6; border-left: 3px solid #0b57d0; border-radius: 4px; padding: 0.5rem 0.8rem; overflow-x: auto; }
+.pline { line-height: 1.9; white-space: nowrap; }
+.pline.blank { height: 0.8em; }
+.pline.perror { color: #8a1c1c; font-family: monospace; }
+#detail pre { background: #f6f6f6; padding: 0.6rem; border-radius: 4px; white-space: pre-wrap; overflow-x: auto; }
+#diagram-wrap { max-width: 1100px; margin: 0.5rem auto 0; padding: 0 1rem; }
+#diagram { width: 100%; height: auto; display: block; }
+.diagram-note { color: #666; font-size: 0.85rem; margin: 0.2rem 0 0; text-align: center; }
+.zone { stroke-width: 2; }
+.zone-np  { fill: rgba(30, 100, 220, 0.12); stroke: #1e64dc; }
+.zone-nph { fill: rgba(230, 120, 20, 0.14); stroke: #d9730d; }
+.zone-p   { fill: rgba(30, 160, 80, 0.25);  stroke: #1a9a4e; }
+.zone-label { font: 700 17px system-ui, sans-serif; fill: #333; text-anchor: middle; }
+.zone-label.clickable { fill: #0b57d0; cursor: pointer; }
+.zone-label.clickable:hover, .zone-label.clickable:focus { text-decoration: underline; outline: none; }
+.dprob { font: 15px system-ui, sans-serif; fill: #0b57d0; text-anchor: middle; cursor: pointer; }
+.dprob:hover, .dprob:focus { text-decoration: underline; outline: none; font-weight: 600; }
+/* Definitions under the table */
+#reference { padding: 0.5rem 1.25rem 2rem; border-top: 2px solid #ddd; margin-top: 1rem; }
+#reference h2 { font-size: 1.2rem; }
+.ref-grid { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+.ref-block { flex: 1 1 28rem; min-width: 0; }
+.ref-block h3 { font-size: 1.05rem; margin: 0.3rem 0 0.5rem; }
+.ref-block p { margin: 0.5rem 0; line-height: 1.5; }
+.ref-table { border-collapse: collapse; margin: 0.5rem 0 1rem; width: 100%; }
+.ref-table th, .ref-table td { border: 1px solid #ccc; padding: 0.35rem 0.55rem; vertical-align: middle; }
+.ref-table thead th { background: #f3f3f3; }
+#errors { background: #fde8e8; color: #8a1c1c; padding: 0.5rem 1.25rem; }
+#errors div { margin: 0.2rem 0; }

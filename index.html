@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algorithm Table</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<!-- Loaded synchronously (no defer) so they exist before app.js runs. -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Algorithm Table</h1>
+</header>
+<nav id="tabs" role="tablist" aria-label="Model"></nav>
+<div id="errors" hidden></div>
+<section id="diagram-wrap">
+  <svg id="diagram" viewBox="0 0 900 345" role="img" aria-label="Complexity classes diagram"></svg>
+  <p class="diagram-note">Placement is for the decision version of each problem, assuming P &ne; NP. Click a class name or a problem to see its definition.</p>
+</section>
+<div id="legend" hidden></div>
+<main>
+  <div id="table-wrap">
+    <table id="table"></table>
+    <div id="columns"></div>
+  </div>
+  <aside id="detail"><p class="hint">Click a column name for the exact problem definition, or a cell for its algorithms.</p></aside>
+</main>
+
+<section id="reference">
+  <h2>Definitions used in the table</h2>
+
+  <div class="ref-grid">
+    <div class="ref-block">
+      <h3>Polynomial running times</h3>
+      <p><b>Input size.</b> The input size $L$ is the number of bits needed to write the input. A number $x$ written in binary takes about $\log_2 x$ bits, so a graph with $n$ vertices, $m$ edges and integer weights of absolute value at most $C$ has size about $m \log C$ plus the cost of writing the graph itself.</p>
+      <p><b>Weakly polynomial.</b> The running time is bounded by a polynomial in the input size $L$ in bits. The number of arithmetic operations may depend on the magnitude of the numbers, but only through their number of bits, i.e., through $\log C$. Example: $O(nm\log(nM))$ for minimum mean cycle by binary search.</p>
+      <p><b>Strongly polynomial.</b> Two conditions: (1) the number of elementary operations (addition, subtraction, multiplication, division, comparison) is bounded by a polynomial in the <i>number</i> of input numbers (for a graph: in $n$ and $m$), independent of how large the numbers are; and (2) the space is polynomial in $L$ (the numbers that appear during the run do not grow beyond a polynomial number of bits). Examples: Edmonds-Karp $O(nm^2)$, Dijkstra, Kruskal, Karp's minimum mean cycle $O(nm)$, minimum-mean cycle canceling $O(m^2 n \log n)$ iterations.</p>
+      <p><b>Pseudo-polynomial.</b> The running time is bounded by a polynomial in the <i>numeric values</i> of the input numbers (as if they were written in unary), but not in their bit length: it can be exponential in $L$. Examples: Ford-Fulkerson $O(m\,|f^*|)$ with integer capacities, Knapsack $O(nW)$, generic cycle canceling.</p>
+      <p><b>How they relate.</b> Strongly polynomial implies weakly polynomial (polynomial time in the usual sense). A pseudo-polynomial algorithm is polynomial time only when the numbers in the input are bounded by a polynomial in the input size.</p>
+    </div>
+
+    <div class="ref-block">
+      <h3>Asymptotic notation</h3>
+      <p>Let $f, g : \mathbb{N} \to \mathbb{R}^{+}$ be strictly positive functions, and $n_0 \in \mathbb{N}$.</p>
+      <table class="ref-table">
+        <thead><tr><th>Notation</th><th>Intuition</th><th>Definition</th><th>Equivalent definition</th></tr></thead>
+        <tbody>
+          <tr><td>$f(n) = O(g(n))$</td><td>$\le$</td><td>there exist $c > 0$ and $n_0$ such that $f(n) \le c \cdot g(n)$ for all $n \ge n_0$</td><td></td></tr>
+          <tr><td>$f(n) = \Omega(g(n))$</td><td>$\ge$</td><td>there exist $c > 0$ and $n_0$ such that $f(n) \ge c \cdot g(n)$ for all $n \ge n_0$</td><td></td></tr>
+          <tr><td>$f(n) = \Theta(g(n))$</td><td>$\approx$</td><td>$f(n) = \Omega(g(n))$ and $f(n) = O(g(n))$</td><td></td></tr>
+          <tr><td>$f(n) = o(g(n))$</td><td>$<$</td><td>for every $c > 0$ there is $n_0$ such that $f(n) \le c \cdot g(n)$ for all $n \ge n_0$</td><td>$\displaystyle\lim_{n \to \infty} \frac{f(n)}{g(n)} = 0$</td></tr>
+          <tr><td>$f(n) = \omega(g(n))$</td><td>$>$</td><td>for every $c > 0$ there is $n_0$ such that $f(n) \ge c \cdot g(n)$ for all $n \ge n_0$</td><td>$\displaystyle\lim_{n \to \infty} \frac{g(n)}{f(n)} = 0$</td></tr>
+        </tbody>
+      </table>
+
+      <p><b>Polynomial.</b> $\mathrm{poly}(t) = a_0 + a_1 t + a_2 t^2 + \dots + a_k t^k = O(t^k)$.</p>
+      <p><b>Polylogarithmic.</b> $f(n) = \mathrm{polylog}(n)$ means there is $k$ such that $f(n) = O(\log^k n)$.</p>
+      <p><b>Soft-O.</b> $f(n) = \tilde{O}(g(n))$ means there is $k$ such that $f(n) = O\bigl(g(n) \cdot \log^k n\bigr)$. The same for $\tilde{o}$: $f(n) = \tilde{o}(g(n))$ means there is $k$ such that $f(n) = o\bigl(g(n) \cdot \log^k n\bigr)$.</p>
+      <p><b>Soft-Omega.</b> $f(n) = \tilde{\Omega}(g(n))$ means there is $k$ such that $f(n) = \Omega\!\left(\dfrac{g(n)}{\log^k n}\right)$. The same for $\tilde{\omega}$: $f(n) = \tilde{\omega}(g(n))$ means there is $k$ such that $f(n) = \omega\!\left(\dfrac{g(n)}{\log^k n}\right)$.</p>
+      <p><b>Soft-Theta.</b> $f(n) = \tilde{\Theta}(g(n))$ means $f(n) = \tilde{O}(g(n))$ and $f(n) = \tilde{\Omega}(g(n))$.</p>
+    </div>
+  </div>
+</section>
+
+<script src="data/catalog.js"></script>
+<script src="data/manifest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
